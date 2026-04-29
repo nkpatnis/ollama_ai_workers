@@ -1,0 +1,9 @@
+services:
+  ai-worker:
+    build: .
+    env_file: .env
+    volumes:
+      - ./state.json:/app/state.json
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
